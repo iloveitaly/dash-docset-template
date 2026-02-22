@@ -1,10 +1,12 @@
 .PHONY: build install clean
 
 build:
-	python3 scripts/generate_docset.py
+	uv run scripts/generate_docset.py
 
 install:
-	pip install -r requirements.txt
+	@echo "Checking for uv..."
+	@which uv > /dev/null || (echo "Please install uv: https://github.com/astral-sh/uv" && exit 1)
+	@echo "uv is installed. Dependencies will be handled automatically."
 
 clean:
 	rm -rf *.docset

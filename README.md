@@ -6,14 +6,14 @@ A [copier](https://copier.readthedocs.io/) compatible template for creating macO
 
 - **Automated Structure:** Generates the `.docset` bundle with correct internal paths.
 - **SQLite Indexing:** Includes a Python script to parse HTML and build the `docSet.dsidx` index.
-- **Modern Python:** Uses Python 3 and `BeautifulSoup4`.
+- **Modern Python:** Uses Python 3, `BeautifulSoup4` via [uv](https://github.com/astral-sh/uv).
 - **Easy Build:** Includes a `Makefile` for one-command builds.
 
 ## Usage
 
-1. **Install Copier:**
+1. **Install Copier & uv:**
    ```bash
-   pip install copier
+   pip install copier uv
    ```
 
 2. **Generate your project:**
@@ -22,6 +22,7 @@ A [copier](https://copier.readthedocs.io/) compatible template for creating macO
    ```
 
 3. **Install dependencies:**
+   `uv` handles dependencies automatically when running the build script.
    ```bash
    cd my-docset-generator
    make install
@@ -37,6 +38,7 @@ A [copier](https://copier.readthedocs.io/) compatible template for creating macO
 
 6. **Add to Dash:**
    Open the generated `.docset` folder in Dash.
+
 
 ## Customization
 

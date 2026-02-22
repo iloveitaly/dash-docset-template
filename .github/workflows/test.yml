@@ -17,11 +17,12 @@ jobs:
       with:
         python-version: '3.10'
 
-    - name: Install Copier
+    - name: Install Copier and uv
       run: |
-        pip install copier
+        pip install copier uv
 
     - name: Generate Project
+
       run: |
         mkdir output
         copier copy . output --data "docset_name=TestDocset" --data "docset_identifier=test" --defaults
