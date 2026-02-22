@@ -1,0 +1,42 @@
+# Implementing a New Dash Docset
+
+You are tasked with implementing a new Dash docset generator using this template. Follow these steps carefully:
+
+## 1. Research the Documentation Structure
+Before writing any code, examine the HTML files you intend to index:
+- Identify the main index file (e.g., `index.html`, `contents.html`).
+- Look for patterns in how different types of entries (Classes, Functions, Constants) are marked up in the HTML (e.g., specific CSS classes, header levels, or URL structures).
+
+## 2. Populate the `source/` Directory
+Copy the raw HTML documentation files into the `source/` directory. Ensure the internal links between these files are preserved.
+
+## 3. Customize `scripts/generate_docset.py`
+The most critical part is the `build_index()` function in `scripts/generate_docset.py`. You need to:
+- **Identify Entry Points:** Modify the `BeautifulSoup` selectors to find the specific elements that represent API entries.
+- **Assign Types:** Map your documentation elements to [Dash-supported types](https://kapeli.com/docsets#supportedentrytypes) (e.g., `Class`, `Method`, `Function`, `Property`, `Variable`).
+- **Handle Paths:** Ensure the `path` stored in the database is relative to the `Documents/` folder and includes any necessary anchors (`#`).
+
+### Example Customization:
+```python
+# Inside build_index()
+for heading in soup.find_all(['h2', 'h3'], class_='api-entry'):
+    name = heading.text.strip()
+    link = heading.find('a', href=True)
+    if link:
+        path = link['href']
+        # Determine type based on class or context
+        entry_type = 'Method' if 'method' in heading['class'] else 'Class'
+        cur.execute('INSERT OR IGNORE INTO searchIndex(name, type, path) VALUES (?,?,?)', 
+                    (name, entry_type, path))
+```
+
+## 4. Handle Static Assets
+If the docset needs a custom icon, place `icon.png` (16x16), `icon@2x.png` (32x32), and `icon@3x.png` (48x48) in the `static/` directory. These will be automatically copied to the docset bundle.
+
+## 5. Build and Validate
+1. Run `make build` to generate the `.docset` bundle.
+2. Inspect the `docSet.dsidx` file using a SQLite browser to verify the entries.
+3. Open the `.docset` in Dash to ensure links work and the search functionality is correct.
+
+## 6. Iterative Improvement
+Documentation often has edge cases. If some entries are missing or have incorrect types, refine the parsing logic in `scripts/generate_docset.py` and rebuild.

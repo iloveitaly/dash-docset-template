@@ -1,0 +1,45 @@
+# Dash Docset Template
+
+A [copier](https://copier.readthedocs.io/) compatible template for creating macOS [Dash](https://kapeli.com/dash) docsets.
+
+## Features
+
+- **Automated Structure:** Generates the `.docset` bundle with correct internal paths.
+- **SQLite Indexing:** Includes a Python script to parse HTML and build the `docSet.dsidx` index.
+- **Modern Python:** Uses Python 3 and `BeautifulSoup4`.
+- **Easy Build:** Includes a `Makefile` for one-command builds.
+
+## Usage
+
+1. **Install Copier:**
+   ```bash
+   pip install copier
+   ```
+
+2. **Generate your project:**
+   ```bash
+   copier copy gh:iloveitaly/dash-docset-template my-docset-generator
+   ```
+
+3. **Install dependencies:**
+   ```bash
+   cd my-docset-generator
+   make install
+   ```
+
+4. **Add your documentation:**
+   Place your HTML documentation in the `source/` directory.
+
+5. **Build the docset:**
+   ```bash
+   make build
+   ```
+
+6. **Add to Dash:**
+   Open the generated `.docset` folder in Dash.
+
+## Customization
+
+The core logic resides in `scripts/generate_docset.py`. You will likely need to modify the `build_index` function to correctly parse your documentation's specific HTML structure and assign appropriate Dash types (e.g., Class, Function, Method).
+
+Refer to the [Dash Docset Documentation](https://kapeli.com/docsets) for more details on supported entry types.

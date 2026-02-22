@@ -1,0 +1,21 @@
+_subdirectory: template
+
+docset_name:
+  type: string
+  help: "The display name of the docset (e.g., Postgres)"
+  default: "MyDocset"
+
+docset_identifier:
+  type: string
+  help: "A short, unique identifier for the docset (e.g., postgres)"
+  default: "mydocset"
+
+author_name:
+  type: string
+  help: "Your name"
+  default: "John Doe"
+
+source_url:
+  type: string
+  help: "URL to the original documentation"
+  default: "https://example.com/docs"
