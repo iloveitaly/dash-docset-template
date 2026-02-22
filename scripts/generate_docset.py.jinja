@@ -54,7 +54,8 @@ def setup_structure():
     # Copy static assets (icon, etc.)
     if os.path.exists(STATIC_DIR):
         for item in os.listdir(STATIC_DIR):
-            shutil.copy2(os.path.join(STATIC_DIR, item), CONTENTS_PATH)
+            shutil.copy2(os.path.join(STATIC_DIR, item), DOCSET_BUNDLE)
+
 
 def create_info_plist():
     """Generates the Info.plist file required by Dash."""

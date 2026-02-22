@@ -1,0 +1,44 @@
+name: Test Template
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Install Copier
+      run: |
+        pip install copier
+
+    - name: Generate Project
+      run: |
+        mkdir output
+        copier copy . output --data "docset_name=TestDocset" --data "docset_identifier=test" --defaults
+
+    - name: Install Project Dependencies
+      working-directory: output
+      run: |
+        make install
+
+    - name: Build Docset
+      working-directory: output
+      run: |
+        make build
+        
+    - name: Verify Docset Structure
+      working-directory: output
+      run: |
+        test -d "TestDocset.docset"
+        test -f "TestDocset.docset/Contents/Info.plist"
+        test -f "TestDocset.docset/Contents/Resources/docSet.dsidx"

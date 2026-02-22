@@ -4,6 +4,8 @@ _exclude:
   - ".git/"
   - ".gitignore"
   - "README.md"
+  - ".github/"
+  - "requirements.txt"
 
 docset_name:
   help: "The display name of the docset (e.g., Postgres)"
