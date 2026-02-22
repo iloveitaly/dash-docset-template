@@ -1,4 +1,9 @@
-_subdirectory: template
+_exclude:
+  - "copier.yml"
+  - "tmp/"
+  - ".git/"
+  - ".gitignore"
+  - "README.md"
 
 docset_name:
   type: string
