@@ -16,7 +16,7 @@ The most critical part is the `build_index()` function in `scripts/generate_docs
 - **Assign Types:** Map your documentation elements to [Dash-supported types](https://kapeli.com/docsets#supportedentrytypes) (e.g., `Class`, `Method`, `Function`, `Property`, `Variable`).
 - **Handle Paths:** Ensure the `path` stored in the database is relative to the `Documents/` folder and includes any necessary anchors (`#`).
 
-### 💡 Tip: Generate Parsing Logic with LLM
+### Tip: Generate Parsing Logic with LLM
 Instead of manually writing the selectors, copy a small snippet of your HTML documentation into your LLM prompt and ask it to generate the logic for you:
 
 > "Here is a snippet of my HTML documentation (paste HTML here). Write a Python function using BeautifulSoup4 to extract all function names and their href links. Map them to the Dash type 'Function'. The output should be a list of tuples: (name, type, path)."
