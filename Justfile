@@ -1,3 +1,5 @@
+DOCSET_NAME := `jq -r .name metadata.json`
+
 default: build
 
 # Install dependencies
@@ -10,15 +12,16 @@ build:
 
 # Open the docset in Dash for local testing (macOS only)
 preview: build
-    open "{{ docset_name }}.docset"
+    open "{{ DOCSET_NAME }}.docset"
 
 # Package the docset for distribution
 dist: build
-    tar --exclude='.DS_Store' -cvzf "{{ docset_name }}.tgz" "{{ docset_name }}.docset"
+    tar --exclude='.DS_Store' -cvzf "{{ DOCSET_NAME }}.tgz" "{{ DOCSET_NAME }}.docset"
 
 # Remove generated files
 clean:
     rm -rf *.docset *.tgz
+
 
 # GitHub Repository Setup
 github_setup: github_repo_permissions_create github_repo_set_metadata github_ruleset_protect_master_create

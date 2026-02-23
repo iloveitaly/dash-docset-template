@@ -23,7 +23,9 @@ jobs:
 
       - name: Verify Docset Structure
         run: |
+          DOCSET_NAME=$(jq -r .name metadata.json)
           # Verify that the docset bundle was created and has essential files
-          test -d "{{ docset_name }}.docset"
-          test -f "{{ docset_name }}.docset/Contents/Info.plist"
-          test -f "{{ docset_name }}.docset/Contents/Resources/docSet.dsidx"
+          test -d "${DOCSET_NAME}.docset"
+          test -f "${DOCSET_NAME}.docset/Contents/Info.plist"
+          test -f "${DOCSET_NAME}.docset/Contents/Resources/docSet.dsidx"
+

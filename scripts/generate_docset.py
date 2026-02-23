@@ -24,14 +24,20 @@ import os
 import sqlite3
 import shutil
 import plistlib
+import json
 from bs4 import BeautifulSoup
 
-# Configuration (templated via copier)
-DOCSET_NAME = "{{ docset_name }}"
+# Load configuration from metadata.json
+with open('metadata.json', 'r') as f:
+    config = json.load(f)
+
+DOCSET_NAME = config['name']
+DOC_ID = config['identifier']
+
 DOCSET_BUNDLE = f"{DOCSET_NAME}.docset"
-DOC_ID = "{{ docset_identifier }}"
 SOURCE_DIR = "source"
 STATIC_DIR = "static"
+
 
 # Paths within the docset bundle
 CONTENTS_PATH = os.path.join(DOCSET_BUNDLE, "Contents")

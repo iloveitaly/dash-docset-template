@@ -1,0 +1,11 @@
+{
+  "name": "MyDocset",
+  "identifier": "mydocset",
+  "description": "Dash docset for MyDocset",
+  "homepage": "https://example.com/docs",
+  "keywords": [
+    "dash",
+    "docset",
+    "documentation"
+  ]
+}
