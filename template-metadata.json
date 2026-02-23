@@ -1,0 +1,12 @@
+{
+  "description": "A copier template for building Dash docsets using uv and mise",
+  "homepage": "https://github.com/iloveitaly/dash-docset-template",
+  "keywords": [
+    "dash",
+    "docset",
+    "template",
+    "copier",
+    "uv",
+    "mise"
+  ]
+}

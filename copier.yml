@@ -4,12 +4,19 @@ _exclude:
   - ".git/"
   - ".gitignore"
   - "README.md"
-  - ".github/"
+  - ".github/workflows/test.yml"
+  - "template-metadata.json"
+  - ".github/workflows/template-repo-sync.yml"
+  - ".justfile"
 
 
 docset_name:
   help: "The display name of the docset (e.g., Postgres)"
   default: "MyDocset"
+
+docset_description:
+  help: "A short description of the docset"
+  default: "Dash docset for MyDocset"
 
 docset_identifier:
   help: "A short, unique identifier for the docset (e.g., postgres)"

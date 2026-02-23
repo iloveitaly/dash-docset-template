@@ -19,15 +19,30 @@ This repository contains the generator for the **{{ docset_name }}** Dash docset
 2.  **Add your documentation:**
     Place your HTML documentation in the `source/` directory.
 
-3.  **Build the docset:**
+3.  **GitHub Setup (Optional):**
+    ```bash
+    just github_setup
+    ```
+
+4.  **Build the docset:**
     ```bash
     just build
     ```
 
+5.  **Local Testing:**
+    On macOS, you can open the docset in Dash using:
+    ```bash
+    just preview
+    ```
+    Alternatively, double-click the generated `{{ docset_name }}.docset` folder.
 
+6.  **Distribution:**
+    To package the docset for distribution:
+    ```bash
+    just dist
+    ```
+    This creates a `{{ docset_name }}.tgz` file.
 
-4.  **Add to Dash:**
-    Open the generated `{{ docset_name }}.docset` folder in Dash.
 
 
 ## Customization

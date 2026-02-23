@@ -55,6 +55,28 @@ If the docset needs a custom icon, place `icon.png` (16x16), `icon@2x.png` (32x3
 1. Run `just build` to generate the `.docset` bundle.
 2. Inspect the `docSet.dsidx` file using a SQLite browser to verify the entries.
 3. Open the `.docset` in Dash to ensure links work and the search functionality is correct.
+   - **Tip:** On macOS, you can run `just preview` to automatically open the generated docset in Dash.
 
-## 6. Iterative Improvement
+## 6. Distribution
+To share your docset with others, you should package it and optionally provide an XML feed for updates.
+
+### Package the Docset
+Run `just dist` to create a compressed `.tgz` file of your docset. This is the standard format for Dash docsets.
+
+### XML Feed (Optional but Recommended)
+An XML feed allows Dash to automatically update the docset when you release new versions. Create an XML file (e.g., `mydocset.xml`) with the following structure:
+
+```xml
+<entry>
+  <version>1.0.0</version>
+  <url>https://your-domain.com/mydocset.tgz</url>
+</entry>
+```
+
+Users can then subscribe to your docset in Dash using a URL scheme like: `dash-feed://https%3A%2F%2Fyour-domain.com%2Fmydocset.xml`.
+
+### Contributing to Dash
+If your docset is for a widely-used library, consider contributing it to the [Dash-User-Contributions](https://github.com/Kapeli/Dash-User-Contributions) repository to make it available to all Dash users.
+
+## 7. Iterative Improvement
 Documentation often has edge cases. If some entries are missing or have incorrect types, refine the parsing logic in `scripts/generate_docset.py` and rebuild.
