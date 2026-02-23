@@ -8,6 +8,7 @@ A [copier](https://copier.readthedocs.io/) compatible template for creating macO
 - **SQLite Indexing:** Includes a Python script to parse HTML and build the `docSet.dsidx` index.
 - **Modern Python:** Uses Python 3, `BeautifulSoup4` via [uv](https://github.com/astral-sh/uv).
 - **Easy Build:** Includes a `Justfile` for one-command builds.
+- **AI-Ready:** Ships with a `prompt.md` to help you guide LLMs in writing the extraction logic.
 
 ## Usage
 
@@ -32,12 +33,19 @@ A [copier](https://copier.readthedocs.io/) compatible template for creating macO
 4.  **Add your documentation:**
     Place your HTML documentation in the `source/` directory.
 
-5.  **Build the docset:**
+5.  **Customize the Generator:**
+    Edit `scripts/generate_docset.py` to define how your HTML should be parsed.
+    *   **Cleanup:** Update `cleanup_html_files()` to remove headers/footers.
+    *   **Indexing:** Update `build_index()` to extract entries (Classes, Functions) correctly.
+    
+    > **Tip:** Open `prompt.md` in the generated project. You can paste its content into an LLM (ChatGPT, Claude, Gemini) along with a snippet of your HTML to automatically generate the parsing code.
+
+6.  **Build the docset:**
     ```bash
     just build
     ```
 
-6.  **Add to Dash:**
+7.  **Add to Dash:**
     Open the generated `.docset` folder in Dash.
 
 
