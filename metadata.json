@@ -3,6 +3,7 @@
   "identifier": "mydocset",
   "description": "Dash docset for MyDocset",
   "homepage": "https://example.com/docs",
+  "upstream_repo": "owner/repo",
   "keywords": [
     "dash",
     "docset",

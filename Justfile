@@ -1,4 +1,5 @@
 DOCSET_NAME := `jq -r .name metadata.json`
+UPSTREAM_REPO := `jq -r .upstream_repo metadata.json`
 
 default: build
 
@@ -10,13 +11,20 @@ setup:
 build:
     uv run scripts/generate_docset.py
 
+# Get the latest version tag from the upstream repository
+upstream_version:
+    @gh release view --repo {{ UPSTREAM_REPO }} --json tagName -q .tagName
+
 # Open the docset in Dash for local testing (macOS only)
 preview: build
     open "{{ DOCSET_NAME }}.docset"
 
 # Package the docset for distribution
 dist: build
-    tar --exclude='.DS_Store' -cvzf "{{ DOCSET_NAME }}.tgz" "{{ DOCSET_NAME }}.docset"
+    @VERSION=$([ "{{ UPSTREAM_REPO }}" != "owner/repo" ] && just upstream_version || echo "latest"); \
+    TARBALL="{{ DOCSET_NAME }}-${VERSION}.tgz"; \
+    tar --exclude='.DS_Store' -cvzf "${TARBALL}" "{{ DOCSET_NAME }}.docset"; \
+    echo "Created ${TARBALL}"
 
 # Remove generated files
 clean:

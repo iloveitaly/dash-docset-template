@@ -1,0 +1,59 @@
+name: Deploy Docset
+
+on:
+  push:
+    branches: [master, main]
+  schedule:
+    - cron: '0 0 * * *' # Daily at midnight
+  workflow_dispatch: # Manual trigger
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install mise and tools
+        uses: jdx/mise-action@v2
+        with:
+          install: true
+
+      - name: Check for new release
+        id: check_release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          UPSTREAM_VERSION=$(just upstream_version)
+          echo "Upstream version: ${UPSTREAM_VERSION}"
+          
+          # Check if this version has already been released in this repo
+          if gh release view "${UPSTREAM_VERSION}" >/dev/null 2>&1; then
+            echo "Version ${UPSTREAM_VERSION} already released. Skipping."
+            echo "new_release=false" >> $GITHUB_OUTPUT
+          else
+            echo "New version ${UPSTREAM_VERSION} detected."
+            echo "new_release=true" >> $GITHUB_OUTPUT
+            echo "version=${UPSTREAM_VERSION}" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Build and Package
+        if: steps.check_release.outputs.new_release == 'true'
+        run: |
+          just dist
+
+      - name: Create Release
+        if: steps.check_release.outputs.new_release == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${{ steps.check_release.outputs.version }}"
+          DOCSET_NAME=$(jq -r .name metadata.json)
+          TARBALL="${DOCSET_NAME}-${VERSION}.tgz"
+          
+          gh release create "${VERSION}" "${TARBALL}" 
+            --title "${VERSION}" 
+            --notes "Automated docset release for ${VERSION}"

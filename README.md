@@ -18,7 +18,8 @@ This repository contains a template for generating macOS [Dash](https://kapeli.c
     ```
 
 2.  **Configure:**
-    Edit `metadata.json` to set your docset's name, identifier, and description.
+    Edit `metadata.json` to set your docset's name, identifier, and description. 
+    *   Set `upstream_repo` to the GitHub repository you are documenting (e.g., `casey/just`). This is used to track releases and version the docset automatically.
 
 3.  **Setup Environment:**
     Ensure you have [mise](https://mise.jdx.dev/) installed, then run:
@@ -26,6 +27,16 @@ This repository contains a template for generating macOS [Dash](https://kapeli.c
     cd my-docset-generator
     just setup
     ```
+
+## Automated Deployment
+
+The included `.github/workflows/deploy.yml` will:
+1.  Check the latest release version of the `upstream_repo`.
+2.  Compare it against releases in your docset repository.
+3.  If a new upstream version is found, it will automatically build the docset and create a new GitHub release with the `.tgz` bundle as an asset.
+
+This workflow runs daily and on every push to `master`.
+
 
 4.  **Add your documentation:**
     Place your HTML documentation in the `source/` directory.
