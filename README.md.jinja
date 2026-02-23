@@ -11,9 +11,9 @@ This repository contains the generator for the **{{ docset_name }}** Dash docset
 ## Build Instructions
 
 1.  **Install dependencies:**
-    Ensure [uv](https://github.com/astral-sh/uv) is installed.
+    Ensure [uv](https://github.com/astral-sh/uv) and [just](https://github.com/casey/just) are installed.
     ```bash
-    make install
+    just install
     ```
 
 2.  **Add your documentation:**
@@ -21,8 +21,9 @@ This repository contains the generator for the **{{ docset_name }}** Dash docset
 
 3.  **Build the docset:**
     ```bash
-    make build
+    just build
     ```
+
 
 4.  **Add to Dash:**
     Open the generated `{{ docset_name }}.docset` folder in Dash.

@@ -17,11 +17,13 @@ jobs:
       with:
         python-version: '3.10'
 
-    - name: Install Copier and uv
+    - name: Install Copier, uv, and just
       run: |
         pip install copier uv
+        curl --proto '=https' --tlsv1.2 -sSf https://just.systems/install.sh | sudo bash -s -- --to /usr/local/bin
 
     - name: Generate Project
+
 
       run: |
         mkdir output
@@ -30,12 +32,12 @@ jobs:
     - name: Install Project Dependencies
       working-directory: output
       run: |
-        make install
+        just install
 
     - name: Build Docset
       working-directory: output
       run: |
-        make build
+        just build
         
     - name: Verify Docset Structure
       working-directory: output
