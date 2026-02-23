@@ -77,6 +77,28 @@ def create_info_plist():
     with open(os.path.join(CONTENTS_PATH, "Info.plist"), 'wb') as f:
         plistlib.dump(info, f)
 
+def cleanup_html_files():
+    """Iterates over HTML files and removes unwanted elements (headers, footers)."""
+    print("Cleaning up HTML files...")
+    for root, _, files in os.walk(DOCUMENTS_PATH):
+        for file in files:
+            if file.endswith(".html"):
+                path = os.path.join(root, file)
+                with open(path, 'r', encoding='utf-8') as f:
+                    soup = BeautifulSoup(f.read(), 'html.parser')
+                
+                # --- CUSTOMIZE THIS SECTION ---
+                # Remove unwanted elements like headers, footers, navbars
+                # Example:
+                # for tag in soup.find_all(['header', 'footer', 'nav']):
+                #     tag.decompose()
+                # for tag in soup.find_all(class_='navbar'):
+                #     tag.decompose()
+                # --- END CUSTOMIZATION ---
+                
+                with open(path, 'w', encoding='utf-8') as f:
+                    f.write(str(soup))
+
 def build_index():
     """Parses HTML files and builds the SQLite search index."""
     print("Building search index...")
@@ -120,5 +142,6 @@ def build_index():
 if __name__ == "__main__":
     setup_structure()
     create_info_plist()
+    cleanup_html_files()
     build_index()
     print("Done!")

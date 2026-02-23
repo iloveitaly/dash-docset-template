@@ -11,21 +11,34 @@ Before writing any code, examine the HTML files you intend to index:
 Copy the raw HTML documentation files into the `source/` directory. Ensure the internal links between these files are preserved.
 
 ## 3. Customize `scripts/generate_docset.py`
-The most critical part is the `build_index()` function in `scripts/generate_docset.py`. You need to:
+The most critical part is the `build_index()` function and the `cleanup_html_files()` function in `scripts/generate_docset.py`.
+
+### Clean Up HTML
+Modify `cleanup_html_files()` to remove irrelevant elements like headers, footers, sidebars, and navigation bars. This makes the documentation cleaner and easier to read in Dash.
+- Use `soup.find_all(...)` to locate elements by tag or class.
+- Use `tag.decompose()` to remove them.
+
+### Build the Index
+In `build_index()`, you need to:
 - **Identify Entry Points:** Modify the `BeautifulSoup` selectors to find the specific elements that represent API entries.
 - **Assign Types:** Map your documentation elements to [Dash-supported types](https://kapeli.com/docsets#supportedentrytypes) (e.g., `Class`, `Method`, `Function`, `Property`, `Variable`).
 - **Handle Paths:** Ensure the `path` stored in the database is relative to the `Documents/` folder and includes any necessary anchors (`#`).
 
-### Tip: Generate Parsing Logic with LLM
+### Tip: Generate Logic with LLM
 Instead of manually writing the selectors, copy a small snippet of your HTML documentation into your LLM prompt and ask it to generate the logic for you:
 
-> "Here is a snippet of my HTML documentation (paste HTML here). Write a Python function using BeautifulSoup4 to extract all function names and their href links. Map them to the Dash type 'Function'. The output should be a list of tuples: (name, type, path)."
+> "Here is a snippet of my HTML documentation (paste HTML here). Write a Python function using BeautifulSoup4 to remove the header, footer, and sidebar navigation. Then, extract all function names and their href links, mapping them to the Dash type 'Function'. The output should be a list of tuples: (name, type, path)."
 
 ### Example Customization:
 ```python
+# Inside cleanup_html_files()
+for tag in soup.find_all(['header', 'footer', 'nav', 'aside']):
+    tag.decompose()
+
 # Inside build_index()
 for heading in soup.find_all(['h2', 'h3'], class_='api-entry'):
     name = heading.text.strip()
+
     link = heading.find('a', href=True)
     if link:
         path = link['href']
@@ -39,7 +52,7 @@ for heading in soup.find_all(['h2', 'h3'], class_='api-entry'):
 If the docset needs a custom icon, place `icon.png` (16x16), `icon@2x.png` (32x32), and `icon@3x.png` (48x48) in the `static/` directory. These will be automatically copied to the docset bundle.
 
 ## 5. Build and Validate
-1. Run `make build` to generate the `.docset` bundle.
+1. Run `just build` to generate the `.docset` bundle.
 2. Inspect the `docSet.dsidx` file using a SQLite browser to verify the entries.
 3. Open the `.docset` in Dash to ensure links work and the search functionality is correct.
 
