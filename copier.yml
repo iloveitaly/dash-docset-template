@@ -5,9 +5,6 @@ _exclude:
   - ".gitignore"
   - "README.md"
   - ".github/workflows/test.yml"
-  - "template-metadata.json"
-  - ".github/workflows/template-repo-sync.yml"
-  - ".justfile"
 
 
 docset_name:

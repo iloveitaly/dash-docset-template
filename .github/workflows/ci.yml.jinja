@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install mise and tools
+        uses: jdx/mise-action@v2
+        with:
+          install: true
+
+      - name: Build Docset
+        run: |
+          just build
+
+      - name: Verify Docset Structure
+        run: |
+          # Verify that the docset bundle was created and has essential files
+          test -d "{{ docset_name }}.docset"
+          test -f "{{ docset_name }}.docset/Contents/Info.plist"
+          test -f "{{ docset_name }}.docset/Contents/Resources/docSet.dsidx"

@@ -37,7 +37,7 @@ A [copier](https://copier.readthedocs.io/) compatible template for creating macO
     > **Tip:** Open `prompt.md` in the generated project. You can paste its content into an LLM (ChatGPT, Claude, Gemini) along with a snippet of your HTML to automatically generate the parsing code.
 
 6.  **GitHub Setup (Optional):**
-    If you are hosting on GitHub, you can sync repository metadata and protect the master branch:
+    If you are hosting on GitHub, you can set repository permissions and create branch protection rules:
     ```bash
     just github_setup
     ```
