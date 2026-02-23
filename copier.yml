@@ -5,3 +5,12 @@ _exclude:
   - ".gitignore"
   - "README.md"
   - ".github/workflows/test.yml"
+
+_tasks:
+  - mise install
+  - |
+    if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+      git init
+      git add -A
+      git commit -m "feat: initial commit"
+    fi
