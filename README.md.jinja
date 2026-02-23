@@ -10,10 +10,10 @@ This repository contains the generator for the **{{ docset_name }}** Dash docset
 
 ## Build Instructions
 
-1.  **Install dependencies:**
-    Ensure [uv](https://github.com/astral-sh/uv) and [just](https://github.com/casey/just) are installed.
+1.  **Install tools:**
+    This project uses [mise](https://mise.jdx.dev/) for tool management.
     ```bash
-    just install
+    mise install
     ```
 
 2.  **Add your documentation:**
@@ -23,6 +23,7 @@ This repository contains the generator for the **{{ docset_name }}** Dash docset
     ```bash
     just build
     ```
+
 
 
 4.  **Add to Dash:**

@@ -17,26 +17,22 @@ jobs:
       with:
         python-version: '3.10'
 
-    - name: Install Copier, uv, and just
-      run: |
-        pip install copier uv
-        curl --proto '=https' --tlsv1.2 -sSf https://just.systems/install.sh | sudo bash -s -- --to /usr/local/bin
+    - name: Install mise and tools
+      uses: jdx/mise-action@v2
+      with:
+        install: true
 
     - name: Generate Project
-
-
       run: |
-        mkdir output
-        copier copy . output --data "docset_name=TestDocset" --data "docset_identifier=test" --defaults
+        uv tool run copier copy . output --data "docset_name=TestDocset" --data "docset_identifier=test" --defaults
 
     - name: Install Project Dependencies
       working-directory: output
+      env:
+        MISE_YES: 1
       run: |
-        just install
-
-    - name: Build Docset
-      working-directory: output
-      run: |
+        # Ensure mise installs tools in the generated project directory
+        mise install
         just build
         
     - name: Verify Docset Structure

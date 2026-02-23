@@ -1,12 +1,12 @@
 default: build
 
+setup: install
+
 build:
     uv run scripts/generate_docset.py
 
 install:
-    @echo "Checking for uv..."
-    @which uv > /dev/null || (echo "Please install uv: https://github.com/astral-sh/uv" && exit 1)
-    @echo "uv is installed. Dependencies will be handled automatically."
+    mise install
 
 clean:
     rm -rf *.docset

@@ -12,22 +12,18 @@ A [copier](https://copier.readthedocs.io/) compatible template for creating macO
 
 ## Usage
 
-1.  **Install Tools:**
-    ```bash
-    pip install copier uv
-    # Install just: https://github.com/casey/just#installation
-    ```
+1.  **Install Prerequisites:**
+    Ensure you have [mise](https://mise.jdx.dev/) installed.
 
 2.  **Generate your project:**
     ```bash
-    copier copy gh:iloveitaly/dash-docset-template my-docset-generator
+    uv tool run copier copy gh:iloveitaly/dash-docset-template my-docset-generator
     ```
 
-3.  **Install dependencies:**
-    `uv` handles dependencies automatically when running the build script.
+3.  **Setup Environment:**
     ```bash
     cd my-docset-generator
-    just install
+    mise install
     ```
 
 4.  **Add your documentation:**
@@ -44,6 +40,7 @@ A [copier](https://copier.readthedocs.io/) compatible template for creating macO
     ```bash
     just build
     ```
+
 
 7.  **Add to Dash:**
     Open the generated `.docset` folder in Dash.
